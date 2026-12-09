@@ -1,9 +1,9 @@
 name: CI
 on:
   push:
-    branches: [ci-training]
+    branches: [main, ci-training]
   pull_request:
-    branches: [ci-training]
+    branches: [main]
   workflow_dispatch:
 jobs:
   parallel-demo:
