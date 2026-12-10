@@ -46,7 +46,7 @@ jobs:
       - name: Show pull request title
         if: ${{ github.event_name == 'pull_request' }}
         env:
-          PR_TITLE: ${{ $(printf injected) }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: printf '%s\n' "$PR_TITLE"
   
   test:
