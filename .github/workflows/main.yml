@@ -4,7 +4,7 @@ env:
   CHECK_LABEL: training
 jobs:
   inspect:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     env:
       DEBUG: "1"
     steps:
