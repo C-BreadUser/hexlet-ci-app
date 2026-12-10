@@ -32,6 +32,6 @@ jobs:
       - uses: actions/download-artifact@v8.0.2
         with:
           name: ${{ needs.test.outputs.report-name }}
-          path: rece
+          path: received-report
       - name: Check downloaded report
         run: test -s received-report/test-results.xml
