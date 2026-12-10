@@ -33,5 +33,5 @@ jobs:
         with:
           name: ${{ needs.test.outputs.report-name }}
           path: received-report
-      - name: Check downloaded report
+      - name: Check downloaded re
         run: test -s received-report/test-results.xml
