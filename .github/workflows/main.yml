@@ -15,15 +15,7 @@ jobs:
       - run: mise run lint
 
   test:
-    name: Test (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-24.04
-            label: baseline
-          - os: ubuntu-26.04
-            label: current
+    runs-on: ubuntu-26.04
     steps:
       - name: Locate pnpm store
         id: pnpm-store
@@ -41,7 +33,7 @@ jobs:
           CACHE_HIT: ${{ steps.dependencies.outputs.cache-hit }}
         run: printf 'Exact cache hit = %s\n' "$CACHE_HIT"
       - run: mise run test
-      
+
   inspect-report:
     needs: test
     runs-on: ubuntu-24.04
