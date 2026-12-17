@@ -1,4 +1,5 @@
 name: CI
+
 on:
   push:
     branches: [main]
@@ -43,7 +44,7 @@ jobs:
         run: printf 'Exact cache hit = %s\n' "$CACHE_HIT"
       - run: mise run test
 
-    verify:
+  verify:
     name: CI result
     needs: [lint, test]
     if: ${{ always() }}
