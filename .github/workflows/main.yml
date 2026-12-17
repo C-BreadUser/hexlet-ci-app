@@ -17,6 +17,7 @@ jobs:
 
   test:
     runs-on: ubuntu-26.04
+    cache-mode: none
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
