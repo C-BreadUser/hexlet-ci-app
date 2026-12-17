@@ -5,9 +5,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   lint:
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
@@ -16,7 +18,10 @@ jobs:
 
   test:
     runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.5.0
       - name: Locate pnpm store
         id: pnpm-store
         run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
