@@ -25,21 +25,23 @@ jobs:
           - os: ubuntu-26.04
             label: current
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.2
-      - run: mise run setup
-      - name: Test (${{ matrix.label }})
-        run: mise run test
-      - name: Save test report
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7.0.2
+      - name: Locate pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6.1.0
+        id: dependencies
         with:
-          name: test-report-${{ matrix.os }}
-          path: reports/test-results.xml
-          retention-days: 7
-          if-no-files-found: error
-  
-
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-${{ runner.os }}-${{ runner.arch }}-
+      - run: mise run setup
+      - name: Show cache result
+        env:
+          CACHE_HIT: ${{ steps.dependencies.outputs.cache-hit }}
+        run: printf 'Exact cache hit = %s\n' "$CACHE_HIT"
+      - run: mise run test
+      
   inspect-report:
     needs: test
     runs-on: ubuntu-24.04
